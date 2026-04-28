@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigación Educativa - Utel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+        :root {
+            --utel-blue: #002344;
+            --utel-gold: #A6894A;
+            --utel-light-blue: #004A8D;
+            --utel-bg: #F1F5F9;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--utel-bg);
+            color: #1E293B;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .serif-font { font-family: 'Playfair Display', serif; }
+
+        .sidebar {
+            background: var(--utel-blue);
+            box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-link {
+            padding: 0.8rem 1.5rem;
+            margin: 0.2rem 1rem;
+            border-radius: 0.75rem;
+            color: rgba(255,255,255,0.7);
+            font-weight: 600;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-link.active {
+            background: var(--utel-gold);
+            color: white;
+            box-shadow: 0 4px 12px rgba(166, 137, 74, 0.3);
+        }
+
+        .slide-container {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .custom-table th {
+            background: #F8FAFC;
+            color: var(--utel-blue);
+            text-transform: uppercase;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 0.85rem;
+            border-bottom: 2px solid #E2E8F0;
+        }
+
+        .custom-table td {
+            padding: 0.85rem;
+            border-bottom: 1px solid #F1F5F9;
+            font-size: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .complexity-card {
+            border-left: 4px solid var(--utel-gold);
+            background: #F8FAFC;
+            padding: 1rem;
+            border-radius: 0 1rem 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .complexity-card:hover {
+            transform: scale(1.01) translateX(5px);
+            background: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .tag-level {
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+        
+        .content-block { border-left: 2px solid #E2E8F0; padding-left: 1.5rem; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar w-64 flex flex-col flex-shrink-0">
+            <div class="p-8 border-b border-white/10 text-center">
+                <img src="https://utel.edu.mx/_next/image?url=https%3A%2F%2Fcmsutel.s3.amazonaws.com%2FGroup_710dc02780.svg&w=1920&q=75" class="w-24 brightness-0 invert mx-auto">
+            </div>
+            
+            <nav class="flex-1 py-6 space-y-1">
+                <div onclick="showSection('inicio')" id="nav-inicio" class="nav-link active"><i class="fas fa-home w-5"></i> Portada</div>
+                <div onclick="showSection('introduccion')" id="nav-introduccion" class="nav-link"><i class="fas fa-book w-5"></i> Introducción</div>
+                <div onclick="showSection('delimitaciones')" id="nav-delimitaciones" class="nav-link"><i class="fas fa-table w-5"></i> Niveles de Título</div>
+                <div onclick="showSection('problema')" id="nav-problema" class="nav-link"><i class="fas fa-exclamation-circle w-5"></i> Problema</div>
+                <div onclick="showSection('justificacion')" id="nav-justificacion" class="nav-link"><i class="fas fa-balance-scale w-5"></i> Justificación</div>
+                <div onclick="showSection('metodo')" id="nav-metodo" class="nav-link"><i class="fas fa-vial w-5"></i> Metodología</div>
+                <div onclick="showSection('bibliografia')" id="nav-bibliografia" class="nav-link"><i class="fas fa-quote-left w-5"></i> Referencias</div>
+            </nav>
+            <div class="p-4 bg-black/20 text-[10px] text-white/40 text-center uppercase font-bold tracking-tighter">Doctorado en Educación • 2026</div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 overflow-y-auto p-6 lg:p-10 relative bg-slate-50">
+            <div id="container" class="max-w-5xl mx-auto">
+
+                <!-- 0. PORTADA (EXTENDIDA) -->
+                <section id="sec-inicio" class="section-content fade-in">
+                    <div class="slide-container relative p-12 lg:p-16 flex flex-col justify-center min-h-[85vh]">
+                        <div class="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-utel-blue via-utel-gold to-utel-light-blue"></div>
+                        <div class="relative z-10">
+                            <span class="text-utel-gold font-extrabold text-sm tracking-[0.4em] uppercase mb-6 block">Doctorado en Educación</span>
+                            <h1 class="serif-font text-4xl lg:text-5xl text-utel-blue leading-[1.1] mb-10 max-w-4xl">
+                                Impacto de <span class="italic text-utel-light-blue underline decoration-utel-gold decoration-4 underline-offset-8">Storybird</span> en el fortalecimiento de las competencias de lenguaje.
+                            </h1>
+                            
+                            <div class="grid md:grid-cols-2 gap-10">
+                                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                                    <h4 class="text-[11px] font-black text-utel-gold uppercase mb-5 tracking-widest border-b pb-2">Investigadores</h4>
+                                    <ul class="text-[13px] font-semibold text-slate-700 space-y-2">
+                                        <li><i class="fas fa-user-graduate text-utel-blue/30 mr-2"></i> Ana Yamily Casallas Ajiaco</li>
+                                        <li><i class="fas fa-user-graduate text-utel-blue/30 mr-2"></i> Aura Angélica Acuña Prieto</li>
+                                        <li><i class="fas fa-user-graduate text-utel-blue/30 mr-2"></i> Karen Vanessa Salcedo Arellano</li>
+                                        <li><i class="fas fa-user-graduate text-utel-blue/30 mr-2"></i> Martha Gonzalez Castañeda</li>
+                                        <li><i class="fas fa-user-graduate text-utel-blue/30 mr-2"></i> Mauricio Alirio Sanchez Bello</li>
+                                        <li><i class="fas fa-user-graduate text-utel-blue/30 mr-2"></i> Sergio Giovanny Ballen Reyes</li>
+                                    </ul>
+                                </div>
+                                <div class="flex flex-col justify-center space-y-6">
+                                    <div>
+                                        <p class="text-[10px] text-utel-gold font-black uppercase mb-1 tracking-tighter">Director de Tesis / Catedrático</p>
+                                        <p class="text-xl font-bold text-utel-blue">Dr. Daniel Pineda Pasten</p>
+                                    </div>
+                                    <div class="pt-4 border-t border-slate-100">
+                                        <p class="text-[10px] text-slate-400 font-bold uppercase mb-1">Contexto Espacio-Temporal</p>
+                                        <p class="text-sm font-medium text-slate-600">Granada, Meta, Colombia • Abril 2026</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 1. INTRODUCCIÓN (AMPLIADA CON TEXTO PDF) -->
+                <section id="sec-introduccion" class="section-content hidden fade-in">
+                    <div class="slide-container p-12 overflow-y-auto custom-scrollbar">
+                        <h2 class="serif-font text-3xl text-utel-blue mb-8 flex items-center">
+                            <i class="fas fa-align-left text-utel-gold mr-4"></i> Introducción
+                        </h2>
+                        
+                        <div class="space-y-6 text-slate-700 leading-relaxed text-sm">
+                            <div class="content-block">
+                                <p class="mb-4">La educación contemporánea enfrenta el desafío de integrar las tecnologías digitales de manera pedagógica y contextualizada, superando el uso meramente instrumental que caracteriza a muchas instituciones en zonas rurales de Colombia.</p>
+                                <p>En este escenario, la tecnología educativa se concibe como un mediador fundamental para el desarrollo de competencias cognitivas y comunicativas, alineándose con las tendencias globales que promueven la innovación didáctica como eje de calidad formativa.</p>
+                            </div>
+                            
+                            <div class="bg-blue-50 p-6 rounded-2xl border-l-4 border-utel-blue">
+                                <h4 class="text-[11px] font-bold text-utel-blue uppercase mb-2">Hipótesis Central</h4>
+                                <p class="italic">"La implementación estructurada de plataformas de narrativa digital mejorará significativamente la coherencia, la cohesión y la creatividad textual en estudiantes de educación básica, al transformar la escritura en un proceso de construcción de sentido mediado por recursos interactivos."</p>
+                            </div>
+
+                            <p>El propósito es establecer la base conceptual y metodológica del protocolo de investigación bajo el modelo <span class="font-bold text-utel-blue">IMRYD</span>, definiendo variables, referentes teóricos y lineamientos de intervención.</p>
+                        </div>
+
+                        <div class="mt-10 bg-white border rounded-2xl overflow-hidden shadow-sm">
+                            <div class="p-4 bg-slate-50 border-b">
+                                <h4 class="text-[11px] font-black text-utel-blue uppercase tracking-widest">Matriz de Operacionalización</h4>
+                            </div>
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th class="w-1/3 text-left">Variable</th>
+                                        <th class="text-left">Definición Operacional / Indicador</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="font-bold text-utel-blue">Independiente (X)</td>
+                                        <td><span class="font-bold">Intervención con Storybird:</span> Medida por frecuencia de uso, tiempo de interacción y uso de recursos visuales.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-bold text-utel-gold">Dependiente (Y)</td>
+                                        <td><span class="font-bold">Competencias de Lenguaje:</span> Medida por niveles de coherencia, cohesión, ortografía y riqueza léxica.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. DELIMITACIÓN SEMÁNTICA (LOS 6 NIVELES EXACTOS) -->
+                <section id="sec-delimitaciones" class="section-content hidden fade-in">
+                    <div class="slide-container p-12 overflow-y-auto custom-scrollbar">
+                        <div class="flex justify-between items-start mb-10">
+                            <div>
+                                <h2 class="serif-font text-3xl text-utel-blue">Delimitación Semántica</h2>
+                                <p class="text-xs text-slate-400 mt-2 font-bold uppercase tracking-widest">Análisis jerárquico del título de investigación</p>
+                            </div>
+                            <i class="fas fa-layer-group text-4xl text-utel-gold/20"></i>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <!-- NIVEL 1 -->
+                            <div class="complexity-card">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="tag-level bg-slate-200 text-slate-600">Nivel 1</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase">Contexto Geográfico</span>
+                                </div>
+                                <h5 class="text-sm font-bold text-utel-blue uppercase tracking-tight">Granada, Meta</h5>
+                                <p class="text-[12px] text-slate-600 leading-snug">Delimitación geográfica y contextual del estudio.</p>
+                            </div>
+
+                            <!-- NIVEL 2 -->
+                            <div class="complexity-card border-l-blue-400">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="tag-level bg-blue-100 text-blue-600">Nivel 2</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase">Marco Temporal</span>
+                                </div>
+                                <h5 class="text-sm font-bold text-utel-blue uppercase tracking-tight">Año 2026</h5>
+                                <p class="text-[12px] text-slate-600 leading-snug">Marco temporal de intervención y recolección de datos.</p>
+                            </div>
+
+                            <!-- NIVEL 3 -->
+                            <div class="complexity-card border-l-blue-600">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="tag-level bg-blue-600 text-white">Nivel 3</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase">Escenario Institucional</span>
+                                </div>
+                                <h5 class="text-sm font-bold text-utel-blue uppercase tracking-tight">Institución Educativa General Santander</h5>
+                                <p class="text-[12px] text-slate-600 leading-snug">Escenario institucional donde se aplica la propuesta pedagógica.</p>
+                            </div>
+
+                            <!-- NIVEL 4 -->
+                            <div class="complexity-card border-l-utel-gold/50">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="tag-level bg-amber-100 text-amber-700">Nivel 4</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase">Población</span>
+                                </div>
+                                <h5 class="text-sm font-bold text-utel-blue uppercase tracking-tight">Estudiantes de grado octavo</h5>
+                                <p class="text-[12px] text-slate-600 leading-snug">Población objetivo sujeta al proceso de investigación.</p>
+                            </div>
+
+                            <!-- NIVEL 5 -->
+                            <div class="complexity-card border-l-utel-gold">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="tag-level bg-amber-200 text-amber-800">Nivel 5</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase">Objeto de Estudio</span>
+                                </div>
+                                <h5 class="text-sm font-bold text-utel-blue uppercase tracking-tight">Competencias de lenguaje</h5>
+                                <p class="text-[12px] text-slate-600 leading-snug">Objeto de estudio y variable dependiente a medir.</p>
+                            </div>
+
+                            <!-- NIVEL 6 -->
+                            <div class="complexity-card border-l-slate-900 bg-slate-900 text-white">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="tag-level bg-utel-gold text-white">Nivel 6</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase">Constructo Metodológico</span>
+                                </div>
+                                <h5 class="text-sm font-bold text-utel-gold uppercase tracking-tight">Impacto de Storybird</h5>
+                                <p class="text-[12px] text-slate-300 leading-snug">Variable independiente que articula el diseño instruccional y la evaluación pedagógica.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. PLANTEAMIENTO DEL PROBLEMA (AMPLIADO) -->
+                <section id="sec-problema" class="section-content hidden fade-in">
+                    <div class="slide-container p-12 overflow-y-auto custom-scrollbar">
+                        <h2 class="serif-font text-3xl text-utel-blue mb-8 italic">Planteamiento del Problema</h2>
+                        <div class="grid lg:grid-cols-5 gap-8">
+                            <div class="lg:col-span-3 space-y-5 text-sm text-slate-600 text-justify leading-relaxed">
+                                <p>El desempeño académico en lenguaje evidencia deficiencias sistemáticas en la producción de textos narrativos. Las evaluaciones revelan dificultades en la organización lógica de ideas, uso de conectores y construcción de tramas coherentes.</p>
+                                <p class="font-semibold text-slate-800">La problemática se profundiza por metodologías centradas en la repetición y corrección normativa, sin espacios para la experimentación creativa.</p>
+                                <p>A pesar de contar con dispositivos, el uso pedagógico se limita a funciones instrumentales básicas, desaprovechando herramientas que permitan crear, colaborar y publicar en entornos digitales interactivos.</p>
+                            </div>
+                            <div class="lg:col-span-2 space-y-4">
+                                <div class="bg-red-50 p-6 rounded-3xl border border-red-100 flex items-start space-x-4">
+                                    <div class="p-2 bg-red-400 rounded-lg text-white"><i class="fas fa-exclamation-triangle"></i></div>
+                                    <div>
+                                        <h6 class="text-[10px] font-bold text-red-800 uppercase mb-1">Brecha Detectada</h6>
+                                        <p class="text-[11px] text-red-900/70">Desconexión entre los intereses digitales de los alumnos y las prácticas docentes tradicionales.</p>
+                                    </div>
+                                </div>
+                                <div class="bg-utel-blue p-8 rounded-[2rem] text-white shadow-2xl relative overflow-hidden">
+                                    <div class="absolute -right-4 -bottom-4 opacity-10 rotate-12"><i class="fas fa-question text-9xl"></i></div>
+                                    <span class="text-utel-gold text-[10px] font-black uppercase tracking-[0.2em] block mb-4">Interrogante Científico</span>
+                                    <p class="text-lg font-light leading-relaxed italic">
+                                        ¿De qué manera el uso estructurado de <span class="text-utel-gold font-bold">Storybird</span> influye en el fortalecimiento de las competencias de lenguaje?
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. JUSTIFICACIÓN (AMPLIADA POR DIMENSIONES) -->
+                <section id="sec-justificacion" class="section-content hidden fade-in">
+                    <div class="slide-container p-12 overflow-y-auto">
+                        <h2 class="serif-font text-3xl text-utel-blue mb-10">Justificación del Estudio</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="group p-6 bg-slate-50 border border-slate-100 rounded-3xl hover:bg-white hover:shadow-xl transition-all duration-300">
+                                <div class="w-12 h-12 bg-utel-blue text-white rounded-2xl flex items-center justify-center mb-4 group-hover:bg-utel-gold transition-colors">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h5 class="text-xs font-black text-utel-blue uppercase mb-2 tracking-widest">Pertinencia Social</h5>
+                                <p class="text-[11px] text-slate-500 leading-relaxed italic">Mejora las competencias de lenguaje en contextos semirurales (Granada, Meta) mediante la escritura narrativa como vía de expresión emocional y participación ciudadana.</p>
+                            </div>
+
+                            <div class="group p-6 bg-slate-50 border border-slate-100 rounded-3xl hover:bg-white hover:shadow-xl transition-all duration-300">
+                                <div class="w-12 h-12 bg-utel-blue text-white rounded-2xl flex items-center justify-center mb-4 group-hover:bg-utel-gold transition-colors">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <h5 class="text-xs font-black text-utel-blue uppercase mb-2 tracking-widest">Valor Académico</h5>
+                                <p class="text-[11px] text-slate-500 leading-relaxed italic">Aporta evidencia local sobre mediación tecnológica en Colombia, complementando la literatura que suele enfocarse en entornos urbanos o países desarrollados.</p>
+                            </div>
+
+                            <div class="group p-6 bg-slate-50 border border-slate-100 rounded-3xl hover:bg-white hover:shadow-xl transition-all duration-300">
+                                <div class="w-12 h-12 bg-utel-blue text-white rounded-2xl flex items-center justify-center mb-4 group-hover:bg-utel-gold transition-colors">
+                                    <i class="fas fa-microscope"></i>
+                                </div>
+                                <h5 class="text-xs font-black text-utel-blue uppercase mb-2 tracking-widest">Utilidad Metodológica</h5>
+                                <p class="text-[11px] text-slate-500 leading-relaxed italic">Establece un precedente de innovación sostenible mediante el diseño de rúbricas y secuencias didácticas adaptables a otras áreas del currículo escolar.</p>
+                            </div>
+
+                            <div class="group p-6 bg-slate-50 border border-slate-100 rounded-3xl hover:bg-white hover:shadow-xl transition-all duration-300">
+                                <div class="w-12 h-12 bg-utel-blue text-white rounded-2xl flex items-center justify-center mb-4 group-hover:bg-utel-gold transition-colors">
+                                    <i class="fas fa-landmark"></i>
+                                </div>
+                                <h5 class="text-xs font-black text-utel-blue uppercase mb-2 tracking-widest">Alineación Normativa</h5>
+                                <p class="text-[11px] text-slate-500 leading-relaxed italic">Responde a los lineamientos del MEN (2022) y la UNESCO (2023) sobre la integración pedagógica intencional de la tecnología en el aula.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. METODOLOGÍA (RUTA DE INVESTIGACIÓN) -->
+                <section id="sec-metodo" class="section-content hidden fade-in">
+                    <div class="slide-container p-12 overflow-y-auto">
+                        <h2 class="serif-font text-3xl text-utel-blue mb-10">Dimensiones de la Ruta de Investigación</h2>
+                        <div class="bg-white border rounded-[2rem] overflow-hidden shadow-sm">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th class="bg-utel-blue text-white">Dimensión</th>
+                                        <th class="bg-slate-50">Definición Estratégica</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr><td class="font-extrabold text-utel-blue p-6">Enfoque</td><td class="italic">Cuantitativo (Basado en la medición estadística de resultados pre y post intervención).</td></tr>
+                                    <tr><td class="font-extrabold text-utel-blue p-6">Alcance</td><td class="italic">Descriptivo (Busca especificar propiedades y perfiles de los sujetos de estudio).</td></tr>
+                                    <tr><td class="font-extrabold text-utel-blue p-6">Diseño</td><td class="italic">Cuasiexperimental (Intervención con grupo experimental bajo diseño instruccional específico).</td></tr>
+                                    <tr><td class="font-extrabold text-utel-blue p-6">Paradigma</td><td class="italic">Positivista (Orientado a la verificación de hipótesis mediante datos observables).</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- REFERENCIAS (AMPLIADO) -->
+                <section id="sec-bibliografia" class="section-content hidden fade-in">
+                    <div class="slide-container p-12 overflow-y-auto custom-scrollbar">
+                        <h2 class="serif-font text-3xl text-utel-blue mb-10 flex items-center">
+                            <i class="fas fa-quote-right text-utel-gold mr-4"></i> Referencias Bibliográficas
+                        </h2>
+                        <div class="space-y-6 text-[12px] text-slate-600 leading-loose px-4 border-l-2 border-utel-gold/20">
+                            <p class="hover:text-utel-blue transition-colors">Castells, M. (1997). <span class="font-bold">La era de la información: Economía, sociedad y cultura. Vol. 1: La sociedad red</span>. Alianza Editorial.</p>
+                            <p class="hover:text-utel-blue transition-colors">Cassany, D. (2021). <span class="font-bold">El arte de dar clase</span>. Editorial Anagrama.</p>
+                            <p class="hover:text-utel-blue transition-colors">Hernández-Sampieri, R., & Mendoza Torres, C. P. (2018). <span class="font-bold">Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta</span>. McGraw-Hill Education.</p>
+                            <p class="hover:text-utel-blue transition-colors">Ministerio de Educación Nacional. (2022). <span class="font-bold">Orientaciones curriculares para el área de Tecnología e Informática</span>. Bogotá, Colombia.</p>
+                            <p class="hover:text-utel-blue transition-colors">Prensky, M. (2001). <span class="font-bold">Digital natives, digital immigrants</span>. On the Horizon, 9(5).</p>
+                            <p class="hover:text-utel-blue transition-colors">UNESCO. (2023). <span class="font-bold">Informe de seguimiento de la educación en el mundo: Tecnología en educación</span>. Publicaciones UNESCO.</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all
+            document.querySelectorAll('.section-content').forEach(s => s.classList.add('hidden'));
+            // Show selected
+            document.getElementById('sec-' + sectionId).classList.remove('hidden');
+            // Update Nav
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.getElementById('nav-' + sectionId).classList.add('active');
+            // Scroll to top
+            document.querySelector('main').scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
